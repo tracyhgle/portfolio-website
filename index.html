@@ -13,7 +13,7 @@
    PICTURE the name + butterfly mark, centred, exactly as in Figma
    COLOUR periwinkle #577bca ground, white ink; white page after the fade
    TYPE Beth Ellen 80px, 15% tracking
-   LAYOUT one centred mark at every width; skip control bottom-right */
+   LAYOUT one centred mark at every width */
 :root{color-scheme:light;--bg:#577bca;--ink:#fff;--after:#ffffff;--after-ink:#24345c;--fs:clamp(38px,5.56vw,80px)}
 *{box-sizing:border-box}
 html,body{height:100%}
@@ -41,8 +41,6 @@ body{margin:0;background:var(--after);color:var(--ink);overflow:hidden;font:16px
 @keyframes melt{0%{opacity:1;filter:blur(0);transform:none}100%{opacity:0;filter:blur(10px);transform:translateY(-.18em) scale(1.08)}}
 @keyframes land{0%{opacity:0;transform:translate(.7em,.5em) rotate(-24deg) scale(.55)}60%{opacity:1;transform:translate(-.06em,-.1em) rotate(6deg) scale(1.05)}100%{opacity:1;transform:none}}
 @keyframes bob{from{transform:translateY(0) rotate(0)}to{transform:translateY(-.05em) rotate(-5deg)}}
-.skip{position:fixed;z-index:3;right:max(20px,env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));background:none;border:1px solid rgba(255,255,255,.45);color:#fff;font:inherit;font-size:14px;padding:10px 16px;border-radius:999px;cursor:pointer;opacity:.8;transition:opacity .2s,background .2s}
-.skip:hover,.skip:focus-visible{opacity:1;background:rgba(255,255,255,.12);outline:none}
 .after{position:fixed;inset:0;z-index:1;display:grid;place-content:center;gap:16px;text-align:center;color:var(--after-ink);padding-inline:max(5vw,16px);opacity:0;transition:opacity .6s ease .1s}
 .after.show{opacity:1}
 .after p{margin:0;font-size:17px}
@@ -72,8 +70,6 @@ body{margin:0;background:var(--after);color:var(--ink);overflow:hidden;font:16px
   </div>
 </main>
 
-<button class="skip" id="skip" type="button">Skip intro</button>
-
 <section class="after" id="after" aria-live="polite">
   <p>Your home page loads here.</p>
   <small>Set HOME_URL at the top of the script to send visitors there automatically.</small>
@@ -90,7 +86,7 @@ body{margin:0;background:var(--after);color:var(--ink);overflow:hidden;font:16px
   const KEEP = [0, 6]; // the "t" and the "l"
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = id => document.getElementById(id);
-  const stage = $('stage'), mark = $('mark'), word = $('word'), fly = $('fly'), end = $('end'), after = $('after'), skip = $('skip');
+  const stage = $('stage'), mark = $('mark'), word = $('word'), fly = $('fly'), end = $('end'), after = $('after');
   const wait = ms => new Promise(r => setTimeout(r, ms));
   let run = 0;
 
@@ -102,11 +98,9 @@ body{margin:0;background:var(--after);color:var(--ink);overflow:hidden;font:16px
     end.classList.remove('show');
     stage.classList.remove('out');
     after.classList.remove('show');
-    skip.hidden = false;
   }
 
   function finish() {
-    skip.hidden = true;
     if (HOME_URL) { location.href = HOME_URL; return; }
     after.classList.add('show');
   }
@@ -155,12 +149,6 @@ body{margin:0;background:var(--after);color:var(--ink);overflow:hidden;font:16px
     finish();
   }
 
-  skip.addEventListener('click', async () => {
-    const id = ++run;
-    stage.classList.add('out');
-    await wait(T.fade);
-    if (id === run) finish();
-  });
   $('replay').addEventListener('click', play);
   play();
 }
